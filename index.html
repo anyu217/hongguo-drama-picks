@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>紅果短劇／AI 漫劇 網友推薦精選（121 部總整理）</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="title-group">
+        <h1>紅果短劇／AI 漫劇 推薦精選</h1>
+        <p class="subtitle">彙整自 4 篇 Threads 討論串・已去除網友帳號資料・每部附海報圖＋劇名＋簡短介紹</p>
+      </div>
+      <div class="header-actions">
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="切換深淺色">☀️</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="controls container">
+    <div class="search-row">
+      <input id="searchInput" type="search" placeholder="搜尋劇名、類型、關鍵字（例如：修仙、追妻、無限流、阿嬤）..." autocomplete="off" />
+      <span id="countBadge" class="count-badge">共 123 筆</span>
+    </div>
+    <nav id="filterBar" class="filter-bar" aria-label="分類篩選"></nav>
+  </section>
+
+  <main class="container">
+    <div id="dramaGrid" class="drama-grid"></div>
+    <p id="emptyState" class="empty-state" hidden>找不到符合條件的劇集，請試試其他關鍵字或切換分類。</p>
+  </main>
+
+  <footer class="site-footer container">
+    <p>說明：收錄自 Threads 公開可見之網友推薦片單（已隱去所有留言者資料）；《異路異災》與《該交卷了！》因公開搜尋暫無索引海報，改以概念示意海報補齊。</p>
+  </footer>
+
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true">
+    <div class="lightbox-backdrop"></div>
+    <div class="lightbox-card">
+      <button id="lightboxClose" class="lightbox-close" type="button" aria-label="關閉">✕</button>
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-meta">
+        <h2 id="lightboxTitle"></h2>
+        <div id="lightboxTags" class="tags"></div>
+        <p id="lightboxDesc"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
