@@ -20,11 +20,17 @@
   </header>
 
   <section class="controls container">
-    <div class="search-row">
-      <input id="searchInput" type="search" placeholder="搜尋劇名、類型、關鍵字（例如：修仙、追妻、無限流、阿嬤）..." autocomplete="off" />
-      <span id="countBadge" class="count-badge">共 123 筆</span>
+    <button id="controlsToggle" class="controls-toggle" type="button" aria-expanded="false" aria-controls="controlsPanel">
+      <span class="controls-toggle-label">🔍 搜尋／分類篩選：<strong id="activeSummary">全部 (123)</strong></span>
+      <span id="controlsArrow" class="controls-arrow">展開 ▾</span>
+    </button>
+    <div id="controlsPanel" class="controls-panel" hidden>
+      <div class="search-row">
+        <input id="searchInput" type="search" placeholder="搜尋劇名、類型、關鍵字（例如：修仙、追妻、無限流、阿嬤）..." autocomplete="off" />
+        <span id="countBadge" class="count-badge">共 123 筆</span>
+      </div>
+      <nav id="filterBar" class="filter-bar" aria-label="分類篩選"></nav>
     </div>
-    <nav id="filterBar" class="filter-bar" aria-label="分類篩選"></nav>
   </section>
 
   <main class="container">

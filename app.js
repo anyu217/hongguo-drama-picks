@@ -8,6 +8,10 @@
   const countBadge = document.getElementById("countBadge");
   const emptyState = document.getElementById("emptyState");
   const themeToggle = document.getElementById("themeToggle");
+  const controlsToggle = document.getElementById("controlsToggle");
+  const controlsPanel = document.getElementById("controlsPanel");
+  const controlsArrow = document.getElementById("controlsArrow");
+  const activeSummary = document.getElementById("activeSummary");
 
   const lightbox = document.getElementById("lightbox");
   const lightboxImg = document.getElementById("lightboxImg");
@@ -18,6 +22,14 @@
 
   let activeCat = "all";
   let query = "";
+  let controlsOpen = false;
+
+  controlsToggle.addEventListener("click", () => {
+    controlsOpen = !controlsOpen;
+    controlsPanel.hidden = !controlsOpen;
+    controlsToggle.setAttribute("aria-expanded", String(controlsOpen));
+    controlsArrow.textContent = controlsOpen ? "收合 ▴" : "展開 ▾";
+  });
 
   const counts = { all: dramas.length, hot: dramas.filter((d) => d.hot).length };
   for (const c of categories) {
@@ -72,6 +84,11 @@
     });
 
     countBadge.textContent = `顯示 ${filtered.length} / ${dramas.length} 筆`;
+    const activeOpt = filterOptions.find((o) => o.id === activeCat);
+    const catLabel = activeOpt ? activeOpt.label.replace(/\s*\(\d+\)$/, "") : "全部";
+    activeSummary.textContent = q
+      ? `${catLabel} · 「${query.trim()}」（${filtered.length} 筆）`
+      : `${catLabel}（${filtered.length} 筆）`;
     grid.innerHTML = "";
     emptyState.hidden = filtered.length > 0;
 

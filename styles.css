@@ -84,8 +84,64 @@ body {
 }
 
 .controls {
-  padding-top: 18px;
-  padding-bottom: 12px;
+  padding-top: 12px;
+  padding-bottom: 10px;
+}
+
+.controls-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.9rem;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease;
+}
+
+.controls-toggle:hover {
+  border-color: var(--accent);
+}
+
+.controls-toggle-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+.controls-toggle-label strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.controls-arrow {
+  flex-shrink: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.controls-panel {
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.controls-panel[hidden] {
+  display: none;
 }
 
 .search-row {
@@ -335,6 +391,12 @@ body {
 }
 
 @media (max-width: 680px) {
+  .header-inner {
+    padding: 10px 14px;
+  }
+  .subtitle {
+    font-size: 0.78rem;
+  }
   .drama-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 12px;
